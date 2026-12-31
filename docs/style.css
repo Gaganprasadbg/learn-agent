@@ -1,0 +1,27 @@
+:root{--bg:#fbfcfe;--ink:#1a2636;--soft:#55647a;--line:#d6deea;--pen:#1d4fc4;--panel:#eef3fb;--mark:#fff0a0;--markink:#3b3200}
+@media(prefers-color-scheme:dark){:root{--bg:#121923;--ink:#e4eaf3;--soft:#a0aec2;--line:#2d3a4c;--pen:#8fb4ff;--panel:#1b2532;--mark:#4a410f;--markink:#fff3b8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 72px}
+a{color:var(--pen);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.15;margin:32px 0 12px;text-wrap:balance}
+h2{font-size:1.35rem;line-height:1.3;margin:44px 0 8px}
+h3{font-size:1.05rem;margin:0 0 4px}
+p{margin:0 0 16px}li{margin-bottom:6px}
+.lead{font-size:1.15rem;color:var(--soft)}
+.box{background:var(--panel);border-radius:8px;padding:18px 20px;margin:20px 0}
+.box>:last-child,.doubt>:last-child{margin-bottom:0}
+.doubt{background:var(--mark);color:var(--markink);border-radius:8px;padding:18px 20px;margin:16px 0}
+.doubt a{color:inherit}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0 20px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+code{font:0.9em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.toc{padding:0;list-style:none}.toc li{border-bottom:1px solid var(--line);padding:14px 0;margin:0}
+.toc a{font-weight:600;font-size:1.1rem}.toc span{display:block;color:var(--soft)}
+.pn{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:52px;padding-top:18px;border-top:1px solid var(--line)}
+label{display:block;margin-bottom:10px}input[type=range]{width:100%;accent-color:var(--pen)}input[type=checkbox]{width:20px;height:20px;vertical-align:-4px;accent-color:var(--pen)}
+.bar{display:grid;grid-template-columns:90px 1fr 48px;gap:10px;align-items:center;margin:6px 0}
+.bar i{display:block;height:16px;background:var(--pen);border-radius:3px}

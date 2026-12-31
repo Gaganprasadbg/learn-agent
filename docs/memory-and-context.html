@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory and the context window | AI agent notes</title>
+<meta name="description" content="Why a model forgets, and how chat apps cope.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>Memory and the context window</h1>
+<p class="lead">By default, each call to a model starts fresh. It only knows what it is given for that call.</p>
+<h2>Stateless</h2>
+<p>Something that keeps no memory between requests is called <strong>stateless</strong>. Chat apps seem to remember because the earlier messages are made available to the model again on every turn.</p>
+<div class="box"><h3>Try it</h3><p>You already sent “My name is Asha”. Now you ask “What is my name?”</p>
+<label><input type="checkbox" id="h"> Include the earlier message</label>
+<p><strong>The model sees:</strong> <span id="s"></span></p><p aria-live="polite"><strong>Likely reply:</strong> <span id="r"></span></p></div>
+<h2>Context window</h2>
+<p>The <strong>context window</strong> is the most text a model can consider at once, counted in tokens. Your instructions, the conversation, tool results and the reply all share it.</p>
+<p>So an agent that reads a huge log file has two problems: the file may not fit, and if it does, the one important line may be buried in noise. Good agents send only the useful parts.</p>
+<script>const h=document.getElementById('h');function u(){document.getElementById('s').textContent=h.checked?'“My name is Asha” and “What is my name?”':'“What is my name?”';document.getElementById('r').textContent=h.checked?'Your name is Asha.':'I don’t know your name.'}h.onchange=u;u()</script><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>How do you make a stateless model remember a name?</summary><p>Make the earlier messages available again with each new call.</p></details><details><summary>Why might an agent fail after reading a huge log?</summary><p>It can overflow the context window, or hide the important line among thousands of others.</p></details>
+<nav class="pn" aria-label="Notes"><a href="how-an-llm-works.html">Previous: How a language model works</a><a href="randomness.html">Next: Randomness and temperature</a></nav>
+</main>
+</body>
+</html>

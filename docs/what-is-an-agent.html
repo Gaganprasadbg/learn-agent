@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is an AI agent? | AI agent notes</title>
+<meta name="description" content="A model, some tools and a loop.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>What is an AI agent?</h1>
+<p class="lead">An AI agent is a language model that can ask for actions, see the results, and keep going until a job is done.</p>
+<h2>The three parts</h2>
+<ul><li><strong>Model:</strong> decides what to do next.</li><li><strong>Tools:</strong> functions you wrote, such as “run this test” or “read this file”.</li><li><strong>Loop:</strong> your code, which runs the requested tool, sends the result back, and repeats.</li></ul>
+<p>The model never runs anything itself. It only <em>asks</em>. Your code decides whether to do it, which is how you stay in control.</p>
+<h2>Chatbot or agent?</h2>
+<p>Suppose a test failed and you want to know why.</p>
+<div class="scroll"><table><tr><th>Chatbot</th><th>Agent</th></tr><tr><td>Guesses from the text you pasted.</td><td>Asks to run the test, reads the error, asks to open the code, then answers from what it found.</td></tr></table></div>
+<div class="box"><h3>Think of it like this</h3><p>A chatbot is a colleague on the phone. An agent is a colleague who can ask you to check things and call back with a better answer.</p></div>
+<h2>Doubts I had</h2><div class="doubt"><h3>Do I need to know anything before starting?</h3><p>Basic Python and the idea of an API call are enough. You don’t need machine learning or advanced maths.</p></div><div class="doubt"><h3>Should I pick an agent framework (ADK) first?</h3><p>Not while learning. An Agent Development Kit writes the loop for you, and the loop is the part worth understanding. Build it by hand once, then try a framework.</p></div><div class="doubt"><h3>I want to analyse test failures. Do I need a real report to begin?</h3><p>No. Make a tiny project and break a few tests on purpose. You already know the right answers, so you can tell whether the agent is correct.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>When an agent “runs a test”, who actually runs it?</summary><p>Your code. The model only sends a request saying which tool it wants.</p></details><details><summary>What turns a model with tools into an agent?</summary><p>The loop: act, look at the result, decide again, until it is finished.</p></details>
+<nav class="pn" aria-label="Notes"><a href="index.html">All notes</a><a href="how-an-llm-works.html">Next: How a language model works</a></nav>
+</main>
+</body>
+</html>

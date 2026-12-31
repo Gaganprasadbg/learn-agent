@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a language model works | AI agent notes</title>
+<meta name="description" content="Predicting text, tokens and hallucination.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>How a language model works</h1>
+<p class="lead">A large language model (LLM) takes text in and predicts what text should come next, one small piece at a time.</p>
+<h2>It predicts</h2>
+<p>Give it “The capital of France is” and “Paris” is a very likely next piece. It adds that piece, then predicts again. Whole answers are built this way.</p>
+<h2>Tokens</h2>
+<p>The small pieces are called <strong>tokens</strong>. A token can be a word, part of a word, or punctuation. In English, one token is roughly ¾ of a word, so 100 tokens is about 75 words. The exact split depends on the model.</p>
+<p>Tokens matter because size limits and prices are counted in them.</p>
+<h2>Hallucination</h2>
+<p>A model aims for likely text, and likely is not always true. When it states something false with confidence, that is called a <strong>hallucination</strong>.</p>
+<div class="box"><h3>Why agents help</h3><p>Tools let the model check real evidence, such as an actual error message, instead of relying on a guess. This reduces mistakes but doesn’t remove them.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>Why can a model be confidently wrong?</summary><p>It produces likely text. Sounding right and being right are different things.</p></details><details><summary>Roughly how many tokens is a 750-word page?</summary><p>About 1,000.</p></details>
+<nav class="pn" aria-label="Notes"><a href="what-is-an-agent.html">Previous: What is an AI agent?</a><a href="memory-and-context.html">Next: Memory and the context window</a></nav>
+</main>
+</body>
+</html>

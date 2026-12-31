@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a model call | AI agent notes</title>
+<meta name="description" content="What you send, what comes back, and choosing a model.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>Inside a model call</h1>
+<p class="lead">Using a model from code is an API call: you send a request and get structured data back.</p>
+<h2>Request and response</h2>
+<div class="scroll"><table><tr><th>You send</th><th>You get back</th></tr><tr><td><strong>Model:</strong> which one to use</td><td><strong>Output:</strong> the reply, often a list of parts</td></tr><tr><td><strong>Input:</strong> your message</td><td><strong>Status or stop reason:</strong> finished, or cut off</td></tr><tr><td><strong>Settings:</strong> temperature, output limit</td><td><strong>Usage:</strong> tokens in and out</td></tr></table></div>
+<p>Field names differ between providers, but the ideas are the same.</p>
+<h2>Why a list of parts?</h2>
+<p>A reply can hold more than text. One part might be a request to use a tool. An agent’s loop looks for that part to decide whether to continue or stop.</p>
+<h2>Choosing a model</h2>
+<p>You trade quality against speed and cost. Start with a capable model, measure how well it does, then see whether a cheaper one is good enough.</p>
+<h2>Keep your key secret</h2>
+<p>An API key works like a password. Keep it in an environment variable, never in your code, and list your <code>.env</code> file in <code>.gitignore</code> so it isn’t uploaded.</p>
+<h2>Doubts I had</h2><div class="doubt"><h3>Can I get a free API key?</h3><p>Some providers have a free tier. I started with the Gemini API through <a href="https://aistudio.google.com">Google AI Studio</a>. Free tiers have usage limits and their terms change, so check the current rules when you sign up.</p><p>Google may use free-tier content to improve its products, so never send private or company data. Use a practice project.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>How can you tell a reply was cut off?</summary><p>Look at the status or stop reason, not just the text.</p></details><details><summary>Why keep the key out of your code?</summary><p>Code gets shared and uploaded. Anyone who finds the key can use your account.</p></details>
+<nav class="pn" aria-label="Notes"><a href="randomness.html">Previous: Randomness and temperature</a><a href="index.html">Back to all notes</a></nav>
+</main>
+</body>
+</html>

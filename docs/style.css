@@ -32,3 +32,4 @@ td code{overflow-wrap:normal}
 .mod>summary small{display:block;font-size:1rem;font-weight:400;color:var(--soft)}
 .mod .toc{margin:0 0 8px}.mod .toc li{border-bottom:0;border-top:1px solid var(--line)}
 .wraptext{white-space:pre-wrap}
+.doubt pre{background:var(--bg);color:var(--ink)}

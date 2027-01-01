@@ -41,7 +41,7 @@ Log:
 (paste here)</code></pre>
 <p>“Give me a structured answer” isn’t enough, because the structure may change each time. Name the exact fields. Then your code can read and check them.</p>
 <p>A clear prompt makes good answers more likely. It doesn’t guarantee them, so still check the result.</p><h2>Doubts I had</h2><div class="doubt"><h3>Can strict rules make the model miss the correct answer?</h3><p>Yes. A rule like “use only the log, don’t guess” can stop it from mentioning a likely cause the log only hints at. But with too few instructions it guesses, and the format keeps changing.</p><p>Be strict about the output format, evidence and safety. Be flexible about how it investigates and which causes it considers. Start short, and add a rule only when you see a real mistake.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>What is missing from “You are a testing expert. Look at this log and tell me what’s wrong”?</summary><p>The log itself, a clear output format, what the labels mean, and what to do when the evidence isn’t enough.</p></details><details><summary>How do you know if a new rule helps?</summary><p>Try the prompt on failures where you already know the answer, with and without the rule.</p></details>
-<nav class="pn" aria-label="Notes"><a href="first-call.html">Previous: Your first model call</a><a href="index.html">Back to all notes</a></nav>
+<nav class="pn" aria-label="Notes"><a href="first-call.html">Previous: Your first model call</a><a href="system-instruction.html">Next: System instruction and input</a></nav>
 </main>
 </body>
 </html>

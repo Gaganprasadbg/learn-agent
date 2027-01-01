@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System instruction and input | AI agent notes</title>
+<meta name="description" content="What stays the same, what changes, and a side-by-side test.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>System instruction and input</h1>
+<p class="lead">The system instruction says how to work. The input says what to work on.</p><div class="scroll"><table><tr><th></th><th>System instruction</th><th>Input</th></tr><tr><td><strong>Holds</strong></td><td>Role, labels, rules, output format</td><td>Test name, error, log lines</td></tr><tr><td><strong>Changes</strong></td><td>Rarely</td><td>Every call</td></tr><tr><td><strong>Like</strong></td><td>A job description</td><td>Today’s ticket</td></tr></table></div>
+<h2>How to decide</h2>
+<p>Ask: “Would this still be true for the next failure?” If yes, it belongs in the system instruction. If no, it’s input.</p>
+<h2>Why split them</h2>
+<ul><li>You write and improve the rules in one place.</li><li>Models are trained to give the system instruction more weight.</li><li>Fixed text goes first, which helps caching.</li><li>It keeps rules apart from data. A log is something to analyse, not to obey.</li></ul>
+<p>The model is stateless, so the system instruction goes with every call.</p>
+<h2>I tried it with and without</h2>
+<p>Same input both times: <code>Test: test_login. Error: TimeoutException at LoginPage.java:45</code></p><div class="scroll"><table><tr><th></th><th>With</th><th>Without</th></tr><tr><td>Answer</td><td>“Not sure”, a reason and the log line</td><td>A long troubleshooting guide</td></tr><tr><td>Input tokens</td><td>124</td><td>52</td></tr><tr><td>Answer tokens</td><td>63</td><td>370</td></tr><tr><td>Thinking tokens</td><td>287</td><td>130</td></tr><tr><td>Total</td><td>474</td><td>552</td></tr></table></div>
+<p>Neither answer is wrong. Without instructions the model helped a person. With them it gave a result that code can use. The rules added input tokens, but the answer became much shorter.</p>
+<p>The long answer also had useful ideas that my strict format left out. Adding a field such as “possible causes to check (up to 3, short)” is a way to keep both.</p>
+<p>This was one run of each, so it’s a hint and not proof.</p><h2>Doubts I had</h2><div class="doubt"><h3>Where does the system instruction go in the code?</h3><p>It’s one extra argument in the same call:</p><pre><code>RULES = """
+You analyse automated test failures.
+Reply with: label, reason, evidence.
+"""
+
+response = client.interactions.create(
+    model="gemini-helium",
+    system_instruction=RULES,
+    input="Test: test_login. Error: ...",
+)</code></pre><p>For the next failure only <code>input</code> changes. OpenAI’s Responses API calls it <code>instructions</code>, and Claude calls it <code>system</code>.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>Where does “Flaky means it passes and fails with no change” go?</summary><p>System instruction. It’s the same for every failure.</p></details><details><summary>Where does “This test was changed yesterday” go?</summary><p>Input. It’s evidence about this one test.</p></details>
+<nav class="pn" aria-label="Notes"><a href="clear-instructions.html">Previous: Writing clear instructions</a><a href="index.html">Back to all notes</a></nav>
+</main>
+</body>
+</html>

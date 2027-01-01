@@ -31,7 +31,7 @@ response = client.interactions.create(
     system_instruction=RULES,
     input="Test: test_login. Error: ...",
 )</code></pre><p>For the next failure only <code>input</code> changes. OpenAI’s Responses API calls it <code>instructions</code>, and Claude calls it <code>system</code>.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>Where does “Flaky means it passes and fails with no change” go?</summary><p>System instruction. It’s the same for every failure.</p></details><details><summary>Where does “This test was changed yesterday” go?</summary><p>Input. It’s evidence about this one test.</p></details>
-<nav class="pn" aria-label="Notes"><a href="clear-instructions.html">Previous: Writing clear instructions</a><a href="index.html">Back to all notes</a></nav>
+<nav class="pn" aria-label="Notes"><a href="clear-instructions.html">Previous: Writing clear instructions</a><a href="examples.html">Next: Examples in prompts</a></nav>
 </main>
 </body>
 </html>

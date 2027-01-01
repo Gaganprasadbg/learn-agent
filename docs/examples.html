@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples in prompts | AI agent notes</title>
+<meta name="description" content="Showing the model what a good answer looks like.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>Examples in prompts</h1>
+<p class="lead">Sometimes showing is clearer than describing. You include a few sample inputs with the answers you want, and the model follows the pattern.</p>
+<div class="box"><h3>Think of it like this</h3><p>You can explain to a new teammate how your team writes bug reports, or show them two good ones. The examples often teach faster.</p></div>
+<h2>Two names to know</h2>
+<ul><li><strong>Zero-shot:</strong> instructions only, no examples.</li><li><strong>Few-shot:</strong> a few examples included, often 2 to 5.</li></ul>
+<p>This doesn’t train the model. Examples are just text in the context window, so they’re needed in every call and count as input tokens.</p>
+<h2>When they help</h2>
+<ul><li>Difficult cases, such as test bug or product bug</li><li>A style or format that’s hard to describe</li><li>Your team’s own rules, which the model can’t know</li></ul>
+<p>If the model already does well without examples, you don’t need them.</p>
+<h2>How it looks in code</h2>
+<p>Examples stay the same for every failure, so they go in the system instruction:</p>
+<pre class="wraptext"><code>RULES = """
+You analyse automated test failures.
+Reply with: label, reason.
+
+Example 1
+Input: Timeout on login. Passed on rerun, no code changes.
+Label: Flaky
+Reason: Passed without any change.
+
+Example 2
+Input: Timeout on login. Fails every time. Server log shows a 500 error.
+Label: Product bug
+Reason: The server is failing.
+"""</code></pre>
+<h2>The trap: a pattern you didn’t mean</h2>
+<p>Suppose all your examples are timeouts and all are labelled “Flaky”. The model may learn “timeout means flaky” and ignore the evidence.</p>
+<p>Use the same error with different labels, so only the evidence can decide:</p><div class="scroll"><table><tr><th>Input</th><th>Label</th></tr><tr><td>Timeout. Passed on rerun, no code changes.</td><td>Flaky</td></tr><tr><td>Timeout. Fails every time. Server log shows a 500 error.</td><td>Product bug</td></tr><tr><td>Timeout. Fails every time. The button id changed yesterday.</td><td>Test bug</td></tr><tr><td>Timeout. No other details.</td><td>Not sure</td></tr></table></div>
+<p>It’s like good test data: change one thing and keep the rest the same, so you can see what matters.</p><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>Your examples are all timeouts labelled “Flaky”. Is adding “check carefully” enough to fix it?</summary><p>Probably not. The model may follow the examples over the instruction. Without tools it also can’t check anything. Fix the examples.</p></details><details><summary>Why include a “Not sure” example?</summary><p>It shows the model that admitting missing evidence is a good answer.</p></details>
+<nav class="pn" aria-label="Notes"><a href="system-instruction.html">Previous: System instruction and input</a><a href="index.html">Back to all notes</a></nav>
+</main>
+</body>
+</html>

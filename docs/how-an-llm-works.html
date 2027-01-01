@@ -4,23 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a language model works | AI agent notes</title>
-<meta name="description" content="Predicting text, tokens and hallucination.">
+<meta name="description" content="Predicting text, training, and why it can be wrong.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="wrap">
 <a href="index.html">AI agent notes</a>
 <h1>How a language model works</h1>
-<p class="lead">A large language model (LLM) takes text in and predicts what text should come next, one small piece at a time.</p>
+<p class="lead">A large language model (LLM) takes text in and predicts what should come next, one small piece at a time. Gemini, Claude and GPT are examples.</p>
 <h2>It predicts</h2>
-<p>Give it “The capital of France is” and “Paris” is a very likely next piece. It adds that piece, then predicts again. Whole answers are built this way.</p>
-<h2>Tokens</h2>
-<p>The small pieces are called <strong>tokens</strong>. A token can be a word, part of a word, or punctuation. In English, one token is roughly ¾ of a word, so 100 tokens is about 75 words. The exact split depends on the model.</p>
-<p>Tokens matter because size limits and prices are counted in them.</p>
+<p>Your phone keyboard does a tiny version of this: type “Good” and it suggests “morning”. An LLM does the same job, but it learned from a huge amount of text, so it is far more capable.</p>
+<p>Ask “What is the capital of France?” and it predicts a first piece, adds it, then predicts the next, until it has “The capital of France is Paris.”</p>
+<h2>Training and inference</h2><div class="scroll"><table><tr><th>Stage</th><th>What happens</th><th>Who does it</th></tr><tr><td><strong>Training</strong></td><td>The model learns patterns from text</td><td>The company that builds it</td></tr><tr><td><strong>Inference</strong></td><td>The trained model answers a question</td><td>You, on every call</td></tr></table></div>
+<p>Asking questions is inference. It doesn’t change the model as you use it.</p>
 <h2>Hallucination</h2>
-<p>A model aims for likely text, and likely is not always true. When it states something false with confidence, that is called a <strong>hallucination</strong>.</p>
-<div class="box"><h3>Why agents help</h3><p>Tools let the model check real evidence, such as an actual error message, instead of relying on a guess. This reduces mistakes but doesn’t remove them.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>Why can a model be confidently wrong?</summary><p>It produces likely text. Sounding right and being right are different things.</p></details><details><summary>Roughly how many tokens is a 750-word page?</summary><p>About 1,000.</p></details>
-<nav class="pn" aria-label="Notes"><a href="what-is-an-agent.html">Previous: What is an AI agent?</a><a href="memory-and-context.html">Next: Memory and the context window</a></nav>
+<p>A model aims for likely text, and likely is not always true. When it states something false with confidence, that is called a <strong>hallucination</strong>.</p><h2>Doubts I had</h2><div class="doubt"><h3>If it only predicts, can it name the wrong city?</h3><p>Yes, but for Paris it’s very unlikely. The model saw “Paris” linked with “capital of France” so often that the pattern is very strong. Mistakes are more likely where the pattern is weak, such as a detail about a little-known library.</p></div><div class="doubt"><h3>Can it know whether my login test passed today?</h3><p>No, not until it gets the report. It might still say something, so always ask what evidence it had. Agents help here because a tool can fetch the report.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>Why can a model be confidently wrong?</summary><p>It produces likely text. Sounding right and being right are different things.</p></details><details><summary>Does asking a question train the model?</summary><p>No. That is inference. Training happens earlier. Some providers may use submitted text to train later versions, so check their terms.</p></details>
+<nav class="pn" aria-label="Notes"><a href="what-is-an-agent.html">Previous: What is an AI agent?</a><a href="tokens.html">Next: Tokens</a></nav>
 </main>
 </body>
 </html>

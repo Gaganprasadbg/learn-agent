@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens | AI agent notes</title>
+<meta name="description" content="The small chunks a model reads and writes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>Tokens</h1>
+<p class="lead">A token is a small chunk of text: a whole word, part of a word, or a punctuation mark.</p>
+<h2>What they look like</h2><div class="scroll"><table><tr><th>Text</th><th>Possible tokens</th></tr><tr><td><code>The test failed.</code></td><td><code>The</code> · <code>test</code> · <code>failed</code> · <code>.</code></td></tr><tr><td><code>unbelievable</code></td><td><code>un</code> · <code>believ</code> · <code>able</code></td></tr></table></div>
+<p>The exact split depends on the model. Small chunks let it handle new words, typos and code, much like building anything from a fixed set of bricks.</p>
+<p>In English, one token is roughly ¾ of a word, so 100 tokens is about 75 words. Code and logs usually need more.</p>
+<h2>Why they matter</h2>
+<ul><li><strong>Cost:</strong> paid models charge for tokens you send (input) and tokens it writes (output).</li><li><strong>Limits:</strong> size and usage limits are counted in tokens.</li><li><strong>Speed:</strong> longer answers take longer, because they are written token by token.</li></ul><h2>Doubts I had</h2><div class="doubt"><h3>Isn’t it better to share the full log, so the model has more context?</h3><p>Context helps, but relevant context helps most. Send the failed step, the full error and the lines just before it. In a huge log the model may chase an unrelated warning. For a small log, sending everything is fine.</p></div><div class="doubt"><h3>With 100 failures out of 500 tests, who picks what to share?</h3><p>Your code does, not you. A script keeps only the failures and groups similar errors. The agent looks at one group at a time and asks for more when it needs it.</p><p>Use code for what follows clear rules, and the model for what needs judgement.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>Roughly how many tokens is a 750-word page?</summary><p>About 1,000.</p></details><details><summary>What is the risk of sending too little?</summary><p>The real cause may be earlier in the log. Start small, then add more if the answer isn’t clear.</p></details>
+<nav class="pn" aria-label="Notes"><a href="how-an-llm-works.html">Previous: How a language model works</a><a href="memory-and-context.html">Next: Memory and the context window</a></nav>
+</main>
+</body>
+</html>

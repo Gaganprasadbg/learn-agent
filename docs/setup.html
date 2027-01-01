@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting up the project | AI agent notes</title>
+<meta name="description" content="Virtual environments, keys and checking it all works.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>Setting up the project</h1>
+<p class="lead">Before the first model call you need a private place for packages and a safe place for your key. These commands are for macOS or Linux.</p>
+<h2>Once per project</h2>
+<pre><code>python3.13 -m venv .venv
+source .venv/bin/activate
+pip install google-genai</code></pre>
+<p>Create a file called <code>.env</code> with this line:</p>
+<pre><code>export GEMINI_API_KEY="your key"</code></pre>
+<p>Then list <code>.env</code> and <code>.venv/</code> in a file called <code>.gitignore</code>, so Git never uploads them.</p>
+<h2>In every new terminal</h2>
+<p>Go to your project folder, then run:</p>
+<pre><code>source .venv/bin/activate
+source .env</code></pre>
+<h2>Check it works</h2>
+<pre><code>python -c "import os; print('GEMINI_API_KEY' in os.environ)"
+python -c "from google import genai; print('SDK ok')"
+git check-ignore .env</code></pre>
+<p>You should see <code>True</code>, <code>SDK ok</code> and <code>.env</code>. The last check needs the folder to be a Git repository.</p><h2>Doubts I had</h2><div class="doubt"><h3>Why do I need a virtual environment?</h3><p>It gives each project its own packages. If one project needs version 1 of a library and another needs version 2, they don’t clash. It’s similar to <code>node_modules</code> in JavaScript.</p></div><div class="doubt"><h3>What do the three checks prove?</h3><p>The first shows the key is loaded, without printing it. The second shows the package is installed. The third shows Git is ignoring your key file. None of them proves the key is valid. Your first model call does that.</p></div><div class="doubt"><h3>It worked yesterday. Why does a new terminal give an error?</h3><p>A new terminal starts fresh. It hasn’t turned on your virtual environment or loaded your key. Nothing is lost, so just run the two commands above again.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>You get ModuleNotFoundError in a new terminal. What did you forget?</summary><p>To turn on the virtual environment.</p></details><details><summary>The key check prints False. What did you forget?</summary><p>To run source .env.</p></details>
+<nav class="pn" aria-label="Notes"><a href="model-call.html">Previous: Inside a model call</a><a href="index.html">Back to all notes</a></nav>
+</main>
+</body>
+</html>

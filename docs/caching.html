@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caching | AI agent notes</title>
+<meta name="description" content="Reusing work on text the model has already read.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>Caching</h1>
+<p class="lead">Caching saves the work a model did on text it has already read, so repeated text is faster and usually cheaper.</p>
+<h2>Memory and caching are different</h2><div class="scroll"><table><tr><th></th><th>Memory</th><th>Caching</th></tr><tr><td><strong>Purpose</strong></td><td>The model knows what happened earlier</td><td>The same work isn’t repeated</td></tr><tr><td><strong>What is saved</strong></td><td>The conversation text</td><td>Numbers the model worked out while reading it</td></tr><tr><td><strong>Who saves it</strong></td><td>Usually your code</td><td>The provider</td></tr></table></div>
+<div class="box"><h3>Think of it like this</h3><p>Memory is having the book with you. Caching is having already read it, so you don’t start from page 1 for every question.</p></div>
+<h2>An example</h2>
+<p>Your conversation is 10,000 tokens and your new question is 50. All 10,050 go to the model. With caching, it loads the saved work for the old part and processes only the new part. It still uses the full text to answer.</p>
+<p>With made-up prices of $1 per million normal tokens and $0.10 per million cached tokens:</p><div class="scroll"><table><tr><th></th><th>Without cache</th><th>With cache</th></tr><tr><td>10,000 old tokens</td><td>$0.0100</td><td>$0.0010</td></tr><tr><td>50 new tokens</td><td>$0.00005</td><td>$0.00005</td></tr></table></div>
+<h2>The beginning must match</h2>
+<p>Each token’s numbers depend on the tokens before it. Change something near the start and everything after it must be worked out again. So put fixed text, such as instructions, first and changing text, such as a log, last.</p>
+<p>Caches expire, and very short prompts may not be cached. The rules differ between providers.</p><h2>Doubts I had</h2><div class="doubt"><h3>Does caching reduce the number of input tokens?</h3><p>No. They still count and still fill the context window. You save on their price and processing time.</p></div><div class="doubt"><h3>Does it save the answer?</h3><p>No. The model writes a new answer each time.</p></div><div class="doubt"><h3>So is the cache just saved embeddings?</h3><p>Close, but no. An embedding is the first step, where each token becomes a starting set of numbers. That step is cheap. The cache keeps later results, called keys and values, which take the surrounding words into account. That’s why it’s often called a KV cache.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>You analyse 10 logs with the same instructions. Which goes first?</summary><p>The instructions. The beginning is then identical in every call and can be reused.</p></details><details><summary>Does caching give you more room in the context window?</summary><p>No. It saves time and money, not space.</p></details>
+<nav class="pn" aria-label="Notes"><a href="memory-and-context.html">Previous: Memory and the context window</a><a href="randomness.html">Next: Randomness and temperature</a></nav>
+</main>
+</body>
+</html>

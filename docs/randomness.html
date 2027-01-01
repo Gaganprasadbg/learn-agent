@@ -22,7 +22,7 @@
 <h2>What this means for testing</h2>
 <p>An exact match like <code>assertEquals</code> breaks when the wording changes, even if the answer is right. Check the meaning instead: is the label correct, is the format valid, does it name the right file? Then measure how often it is right over many runs. These checks are called <strong>evals</strong>.</p>
 <script>const w=[['timeout',2],['bug',1.4],['typo',.6],['banana',-1.5]],t=document.getElementById('t');function d(){const T=+t.value,e=w.map(x=>Math.exp(x[1]/T)),s=e.reduce((a,b)=>a+b);document.getElementById('v').textContent=T.toFixed(1);document.getElementById('b').innerHTML=w.map((x,i)=>{const p=e[i]/s*100;return `<div class="bar"><span>${x[0]}</span><i style="width:${p}%"></i><span>${p.toFixed(0)}%</span></div>`}).join('')}t.oninput=d;d()</script><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>Does a low temperature guarantee the same answer every time?</summary><p>No. It makes answers more consistent, not identical.</p></details><details><summary>What could you check instead of an exact string?</summary><p>The label, the format, or key facts, scored over many runs.</p></details>
-<nav class="pn" aria-label="Notes"><a href="memory-and-context.html">Previous: Memory and the context window</a><a href="model-call.html">Next: Inside a model call</a></nav>
+<nav class="pn" aria-label="Notes"><a href="caching.html">Previous: Caching</a><a href="model-call.html">Next: Inside a model call</a></nav>
 </main>
 </body>
 </html>

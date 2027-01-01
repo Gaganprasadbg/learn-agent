@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first model call | AI agent notes</title>
+<meta name="description" content="A few lines of code, what the client does, and a surprise about limits.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>Your first model call</h1>
+<p class="lead">Calling a model takes only a few lines of Python. This example uses Google’s Gemini library.</p>
+<pre><code>from google import genai
+
+client = genai.Client()
+response = client.interactions.create(
+    model="gemini-helium",
+    input="Explain what a flaky test is in 2 lines",
+)
+print(response.output_text)</code></pre>
+<p>It loads the library, creates a client, sends the question, and prints the reply. Use <code>response.status</code> and <code>response.usage</code> to see how the call ended and how many tokens it used.</p>
+<h2>What the client does</h2>
+<p>The client talks to the provider’s servers for you. It finds your key, knows the web address, turns your values into a request, and turns the reply into a Python object.</p>
+<div class="box"><h3>Think of it like this</h3><p>Creating a client is like filling in the address and key in Postman. Nothing is sent until you press Send, which here is the <code>create</code> call.</p></div>
+<h2>An experiment: thinking uses the limit</h2>
+<p>Some models think before they answer, and that uses tokens too. I ran the same question with and without a limit on output tokens:</p><div class="scroll"><table><tr><th></th><th>No limit</th><th>Limit of 50</th></tr><tr><td>Thinking tokens</td><td>233</td><td>51</td></tr><tr><td>Answer tokens</td><td>43</td><td>0</td></tr><tr><td>Status</td><td><code>completed</code></td><td><code>incomplete</code></td></tr></table></div>
+<p>The answer needed only 43 tokens, but thinking used up the limit first, so the answer was empty. Python showed no error. Only the status gave it away.</p>
+<p>So always check the status, and leave room for thinking when you set a limit:</p>
+<pre><code>if response.status == "completed":
+    print(response.output_text)
+else:
+    print("No full answer:", response.status)</code></pre><h2>Doubts I had</h2><div class="doubt"><h3>Do Claude, OpenAI and other models follow the same structure?</h3><p>The idea is the same, but the names differ. Many other providers also accept OpenAI’s format.</p><div class="scroll"><table><tr><th></th><th>Gemini</th><th>OpenAI</th><th>Claude</th></tr><tr><td>Client</td><td><code>genai.Client()</code></td><td><code>OpenAI()</code></td><td><code>Anthropic()</code></td></tr><tr><td>Call</td><td><code>interactions.create</code></td><td><code>responses.create</code></td><td><code>messages.create</code></td></tr><tr><td>Reply</td><td><code>output_text</code></td><td><code>output_text</code></td><td><code>content</code></td></tr><tr><td>Finished?</td><td><code>status</code></td><td><code>status</code></td><td><code>stop_reason</code></td></tr></table></div></div><div class="doubt"><h3>Doesn’t the output limit cover only the visible answer?</h3><p>That was my guess, and the experiment proved it wrong. Here the limit covered thinking and the answer together.</p></div><div class="doubt"><h3>Why is total_tool_use_tokens 0?</h3><p>Because the model wasn’t given any tools. It answered from what it learned in training.</p></div><div class="doubt"><h3>What if my free tokens run out?</h3><p>Free tiers usually limit how much you use per minute and per day. If you reach a limit you get a 429 error, and you can continue after it resets. Without billing turned on, you aren’t charged.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>A file has only the import and <code>client = genai.Client()</code>. Does it use tokens?</summary><p>No. It only gets the client ready. Nothing is sent until the create call.</p></details><details><summary>How can you test the status check without using tokens?</summary><p>Set the status to a fake value, such as “incomplete”, and run only your own code. It’s the same idea as mocking an API.</p></details>
+<nav class="pn" aria-label="Notes"><a href="setup.html">Previous: Setting up the project</a><a href="index.html">Back to all notes</a></nav>
+</main>
+</body>
+</html>

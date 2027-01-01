@@ -28,7 +28,7 @@ source .env</code></pre>
 python -c "from google import genai; print('SDK ok')"
 git check-ignore .env</code></pre>
 <p>You should see <code>True</code>, <code>SDK ok</code> and <code>.env</code>. The last check needs the folder to be a Git repository.</p><h2>Doubts I had</h2><div class="doubt"><h3>Why do I need a virtual environment?</h3><p>It gives each project its own packages. If one project needs version 1 of a library and another needs version 2, they don’t clash. It’s similar to <code>node_modules</code> in JavaScript.</p></div><div class="doubt"><h3>What do the three checks prove?</h3><p>The first shows the key is loaded, without printing it. The second shows the package is installed. The third shows Git is ignoring your key file. None of them proves the key is valid. Your first model call does that.</p></div><div class="doubt"><h3>It worked yesterday. Why does a new terminal give an error?</h3><p>A new terminal starts fresh. It hasn’t turned on your virtual environment or loaded your key. Nothing is lost, so just run the two commands above again.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>You get ModuleNotFoundError in a new terminal. What did you forget?</summary><p>To turn on the virtual environment.</p></details><details><summary>The key check prints False. What did you forget?</summary><p>To run source .env.</p></details>
-<nav class="pn" aria-label="Notes"><a href="model-call.html">Previous: Inside a model call</a><a href="index.html">Back to all notes</a></nav>
+<nav class="pn" aria-label="Notes"><a href="model-call.html">Previous: Inside a model call</a><a href="first-call.html">Next: Your first model call</a></nav>
 </main>
 </body>
 </html>

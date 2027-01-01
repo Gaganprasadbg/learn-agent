@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structured JSON output | AI agent notes</title>
+<meta name="description" content="Answers your code can read, and what that doesn’t prove.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>Structured JSON output</h1>
+<p class="lead">Ask for JSON with a fixed set of fields, and your code can read the answer without searching through text.</p>
+<h2>The problem with plain text</h2>
+<p>One day the model writes <code>Label: Not sure</code>. Another day it writes <code>The label is Not sure</code>. Code that looks for “Label:” breaks.</p>
+<h2>Give it a schema</h2>
+<p>A <strong>schema</strong> describes the fields you want and the values allowed. It’s like a contract in API testing, except the model gets it before it answers.</p>
+<pre><code>import json
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "label": {
+            "type": "string",
+            "enum": ["Product bug", "Test bug",
+                     "Flaky", "Not sure"],
+        },
+        "reason": {"type": "string"},
+        "evidence": {"type": "string"},
+    },
+    "required": ["label", "reason", "evidence"],
+}
+
+response = client.interactions.create(
+    model="gemini-helium",
+    system_instruction=RULES,
+    input=failure,
+    response_format={
+        "type": "text",
+        "mime_type": "application/json",
+        "schema": SCHEMA,
+    },
+)
+
+result = json.loads(response.output_text)
+print(result["label"])</code></pre>
+<p><code>enum</code> lists the only labels allowed, <code>required</code> lists the fields that must be there, and <code>json.loads</code> turns the text into a Python dictionary.</p>
+<p>Check the status before reading the JSON. If the reply was cut off, <code>json.loads</code> will fail.</p>
+<h2>Valid doesn’t mean correct</h2>
+<p>A schema controls the shape of the answer, not the truth of it. Let code check what it can:</p>
+<pre><code>evidence = result["evidence"]
+if not evidence or evidence not in log:
+    print("No proof, needs review")</code></pre>
+<p>The <code>not evidence</code> part matters: in Python, an empty string counts as being in any text, so it would pass the second check.</p>
+<p>If evidence is required but there is none, the model may make something up. Tell it to use an empty string, and send those cases for review.</p><h2>Doubts I had</h2><div class="doubt"><h3>Does JSON use fewer tokens?</h3><p>Not by itself. Brackets, quotes and field names add some. You save tokens by asking for a few short fields, and short plain text would do about the same.</p><p>The real gain is that code can read, count, compare and act on the answers.</p></div><div class="doubt"><h3>If my code ignores “Not sure”, won’t that mislead people?</h3><p>Yes. The report looks complete when some failures were never explained, like skipped tests that nobody mentions.</p><p>Keep those cases and show them: “100 failures: 82 labelled, 18 need review”. You can also add fields such as <code>possible_causes</code> and <code>missing_info</code>, so a person or an agent knows what to look at next.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>The JSON is valid and says “Product bug” with a 500 error as evidence. What do you still check?</summary><p>That the line is really in the log, and that it happened during this test.</p></details><details><summary>What does <code>enum</code> do here?</summary><p>It limits the label to the values you listed.</p></details>
+<nav class="pn" aria-label="Notes"><a href="examples.html">Previous: Examples in prompts</a><a href="index.html">Back to all notes</a></nav>
+</main>
+</body>
+</html>

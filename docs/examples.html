@@ -39,7 +39,7 @@ Reason: The server is failing.
 <p>Suppose all your examples are timeouts and all are labelled “Flaky”. The model may learn “timeout means flaky” and ignore the evidence.</p>
 <p>Use the same error with different labels, so only the evidence can decide:</p><div class="scroll"><table><tr><th>Input</th><th>Label</th></tr><tr><td>Timeout. Passed on rerun, no code changes.</td><td>Flaky</td></tr><tr><td>Timeout. Fails every time. Server log shows a 500 error.</td><td>Product bug</td></tr><tr><td>Timeout. Fails every time. The button id changed yesterday.</td><td>Test bug</td></tr><tr><td>Timeout. No other details.</td><td>Not sure</td></tr></table></div>
 <p>It’s like good test data: change one thing and keep the rest the same, so you can see what matters.</p><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>Your examples are all timeouts labelled “Flaky”. Is adding “check carefully” enough to fix it?</summary><p>Probably not. The model may follow the examples over the instruction. Without tools it also can’t check anything. Fix the examples.</p></details><details><summary>Why include a “Not sure” example?</summary><p>It shows the model that admitting missing evidence is a good answer.</p></details>
-<nav class="pn" aria-label="Notes"><a href="system-instruction.html">Previous: System instruction and input</a><a href="index.html">Back to all notes</a></nav>
+<nav class="pn" aria-label="Notes"><a href="system-instruction.html">Previous: System instruction and input</a><a href="json-output.html">Next: Structured JSON output</a></nav>
 </main>
 </body>
 </html>

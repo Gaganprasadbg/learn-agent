@@ -26,3 +26,4 @@ label{display:block;margin-bottom:10px}input[type=range]{width:100%;accent-color
 .bar{display:grid;grid-template-columns:90px 1fr 48px;gap:10px;align-items:center;margin:6px 0}
 .bar i{display:block;height:16px;background:var(--pen);border-radius:3px}
 pre{background:var(--panel);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 16px}pre code{overflow-wrap:normal}
+td code{overflow-wrap:normal}

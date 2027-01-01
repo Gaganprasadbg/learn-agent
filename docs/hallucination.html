@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hallucination | AI agent notes</title>
+<meta name="description" content="When a model is wrong but sounds sure, and how to catch it.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>Hallucination</h1>
+<p class="lead">A hallucination is when a model states something false or made up as if it were true. It usually gives no warning.</p>
+<h2>What it looks like</h2>
+<p>You ask why a login test failed:</p><div class="scroll"><table><tr><th>The model says</th><th>The reality</th></tr><tr><td>“The error is on line 42.”</td><td>The file has 30 lines.</td></tr><tr><td>“The log shows a 500 error.”</td><td>There is no 500 error in the log.</td></tr><tr><td>“I ran the test again and it passed.”</td><td>It had no way to run anything.</td></tr></table></div>
+<h2>When it is more likely</h2>
+<ul><li>Information is missing, such as asking why a test failed without giving the log.</li><li>The detail is rare: a little-known library, a version number, a link.</li><li>The question assumes something, like “Which line has the bug?”</li><li>You never said that “I don’t know” is fine.</li></ul>
+<h2>How to reduce it</h2>
+<ol><li><strong>Give it evidence,</strong> such as the real log. This is called grounding.</li><li><strong>Allow “I don’t know”</strong> in your instructions.</li><li><strong>Ask for a quote</strong> of the exact line that supports the answer.</li><li><strong>Check the quote with code.</strong> If it isn’t in the log, reject the answer.</li></ol>
+<p>This makes hallucination rarer and easier to catch. It doesn’t remove it.</p>
+<h2>Facts and conclusions</h2><div class="scroll"><table><tr><th></th><th>Example</th><th>How to check</th></tr><tr><td><strong>Fact</strong></td><td>“The log has this error.”</td><td>Code can verify it</td></tr><tr><td><strong>Conclusion</strong></td><td>“It’s a product bug.”</td><td>Needs more evidence, and sometimes a person</td></tr></table></div>
+<p>A wrong conclusion built on true facts is the harder one to spot. Ask the agent to report what it saw and what it thinks separately.</p><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>An agent blames a product bug and quotes <code>NullPointerException at PaymentService.java:88</code>. What do you check first?</summary><p>That the line is really in the log, and that it belongs to the test that failed.</p></details><details><summary>The line is there. Does that prove a product bug?</summary><p>No. The log shows what happened, not why. The test may have sent bad data, or another service may have been down. Rerun the test and look at recent changes.</p></details>
+<nav class="pn" aria-label="Notes"><a href="randomness.html">Previous: Randomness and temperature</a><a href="model-call.html">Next: Inside a model call</a></nav>
+</main>
+</body>
+</html>

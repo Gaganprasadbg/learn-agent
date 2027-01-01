@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing clear instructions | AI agent notes</title>
+<meta name="description" content="The five parts of a prompt, and how strict to be.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<a href="index.html">AI agent notes</a>
+<h1>Writing clear instructions</h1>
+<p class="lead">A prompt is everything you tell the model for one call: your instructions plus the data.</p>
+<div class="box"><h3>Think of it like this</h3><p>The model is a skilled new teammate on their first day. They are capable, but they don’t know how your team works unless you say so.</p></div>
+<h2>Five parts</h2><div class="scroll"><table><tr><th>Part</th><th>Example</th></tr><tr><td><strong>Role</strong></td><td>You analyse automated test failures.</td></tr><tr><td><strong>Task</strong></td><td>Find the most likely cause of the failure below.</td></tr><tr><td><strong>Rules</strong></td><td>Base your label on the log. “Not sure” is allowed.</td></tr><tr><td><strong>Output format</strong></td><td>Label, one-sentence reason, exact log line.</td></tr><tr><td><strong>Data</strong></td><td>The test name, the error and the log lines.</td></tr></table></div>
+<p>You won’t always need all five. When an answer is poor, check which one is missing.</p>
+<h2>Before and after</h2>
+<p><strong>Vague:</strong> “You are a testing expert. Look at this log and tell me what’s wrong.”</p>
+<p><strong>Clear:</strong></p>
+<pre class="wraptext"><code>You analyse automated test failures.
+Find the most likely cause of the failure.
+
+Labels:
+- Product bug: the app behaves incorrectly
+- Test bug: the test code or data is wrong
+- Flaky: passes and fails with no change
+- Not sure: not enough evidence
+
+Base your label on the log.
+List causes the log doesn't prove under
+"Possible causes to check".
+
+Reply with:
+- Label
+- Reason (one sentence)
+- Evidence (exact log line)
+- Possible causes to check
+
+Log:
+(paste here)</code></pre>
+<p>“Give me a structured answer” isn’t enough, because the structure may change each time. Name the exact fields. Then your code can read and check them.</p>
+<p>A clear prompt makes good answers more likely. It doesn’t guarantee them, so still check the result.</p><h2>Doubts I had</h2><div class="doubt"><h3>Can strict rules make the model miss the correct answer?</h3><p>Yes. A rule like “use only the log, don’t guess” can stop it from mentioning a likely cause the log only hints at. But with too few instructions it guesses, and the format keeps changing.</p><p>Be strict about the output format, evidence and safety. Be flexible about how it investigates and which causes it considers. Start short, and add a rule only when you see a real mistake.</p></div><h2>Check yourself</h2><p>Answer in your own words first, then open.</p><details><summary>What is missing from “You are a testing expert. Look at this log and tell me what’s wrong”?</summary><p>The log itself, a clear output format, what the labels mean, and what to do when the evidence isn’t enough.</p></details><details><summary>How do you know if a new rule helps?</summary><p>Try the prompt on failures where you already know the answer, with and without the rule.</p></details>
+<nav class="pn" aria-label="Notes"><a href="first-call.html">Previous: Your first model call</a><a href="index.html">Back to all notes</a></nav>
+</main>
+</body>
+</html>

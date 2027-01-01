@@ -27,3 +27,8 @@ label{display:block;margin-bottom:10px}input[type=range]{width:100%;accent-color
 .bar i{display:block;height:16px;background:var(--pen);border-radius:3px}
 pre{background:var(--panel);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 16px}pre code{overflow-wrap:normal}
 td code{overflow-wrap:normal}
+.mod{border:1px solid var(--line);border-radius:8px;padding:0 20px;margin:0 0 14px}
+.mod>summary{padding:16px 0;font-size:1.2rem}
+.mod>summary small{display:block;font-size:1rem;font-weight:400;color:var(--soft)}
+.mod .toc{margin:0 0 8px}.mod .toc li{border-bottom:0;border-top:1px solid var(--line)}
+.wraptext{white-space:pre-wrap}
